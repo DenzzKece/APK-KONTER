@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10233f">
+  <meta name="description" content="Aplikasi kasir konter DENZZCELL">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <title>DENZZCELL - Kasir Konter</title>
+</head>
+<body>
+<header class="topbar">
+  <div><small>APLIKASI KASIR KONTER</small><h1 id="storeTitle">DENZZCELL</h1></div>
+  <button class="icon-btn" onclick="showPage('pengaturan')">⚙</button>
+</header>
+<nav class="nav">
+  <button class="active" data-page="dashboard" onclick="showPage('dashboard')">Dashboard</button>
+  <button data-page="transaksi" onclick="showPage('transaksi')">Transaksi</button>
+  <button data-page="hutang" onclick="showPage('hutang')">Hutang</button>
+  <button data-page="riwayat" onclick="showPage('riwayat')">Riwayat</button>
+  <button data-page="pengaturan" onclick="showPage('pengaturan')">Pengaturan</button>
+</nav>
+<main>
+<section id="dashboard" class="page active">
+  <div class="welcome"><div><small>SELAMAT DATANG</small><h2 id="welcomeTitle">DENZZCELL</h2><p>Ringkasan aktivitas toko</p></div><span>▦</span></div>
+  <div class="stats">
+    <article><small>Omzet hari ini</small><strong id="omzet">Rp0</strong></article>
+    <article><small>Transaksi</small><strong id="jumlahTransaksi">0</strong></article>
+    <article><small>Piutang tersisa</small><strong id="piutang">Rp0</strong></article>
+    <article><small>Keuntungan tercatat</small><strong id="laba">Rp0</strong></article>
+  </div>
+  <div class="panel"><h3>Menu cepat</h3><div class="quick">
+    <button onclick="showPage('transaksi')">＋<span>Transaksi baru</span></button>
+    <button onclick="showPage('hutang')">▤<span>Catat hutang</span></button>
+    <button onclick="showPage('riwayat')">◷<span>Riwayat</span></button>
+  </div></div>
+  <div class="panel"><h3>Transaksi terbaru</h3><div id="recentList" class="empty">Belum ada transaksi.</div></div>
+</section>
+
+<section id="transaksi" class="page">
+  <div class="section-head"><div><small>LAYANAN KONTER</small><h2>Transaksi Baru</h2></div></div>
+  <form id="transactionForm" class="panel">
+    <label>Jenis layanan<select id="jenis" required>
+      <option value="">Pilih layanan</option>
+      <option>Pulsa</option><option>Kuota internet</option><option>Top up e-wallet</option>
+      <option>Token listrik</option><option>Transfer bank</option><option>Tarik tunai</option>
+      <option>Tagihan</option><option>Top up game</option><option>Lainnya</option>
+    </select></label>
+    <label>Nama pelanggan<input id="pelanggan" placeholder="Nama pelanggan (opsional)"></label>
+    <label>Nomor tujuan / keterangan<input id="tujuan" placeholder="Nomor HP, rekening, ID pelanggan..."></label>
+    <div class="two">
+      <label>Nominal (Rp)<input id="nominal" type="number" min="1" step="1" placeholder="Contoh: 50000" required></label>
+      <label>Harga jual (Rp)<input id="hargaJual" type="number" min="0" step="1" placeholder="Contoh: 52000" required></label>
+    </div>
+    <div class="two">
+      <label>Modal (Rp)<input id="modal" type="number" min="0" step="1" placeholder="Contoh: 50000"></label>
+      <label>Pembayaran<select id="metode"><option>Cash</option><option>Transfer</option><option>Hutang</option></select></label>
+    </div>
+    <button class="primary" type="submit">Simpan Transaksi</button>
+  </form>
+</section>
+
+<section id="hutang" class="page">
+  <div class="section-head"><div><small>PELANGGAN</small><h2>Daftar Hutang</h2></div></div>
+  <form id="debtForm" class="panel">
+    <h3>Tambah hutang</h3>
+    <label>Nama pelanggan<input id="namaHutang" required placeholder="Nama pelanggan"></label>
+    <label>Nominal hutang (Rp)<input id="jumlahHutang" type="number" min="1" required placeholder="Contoh: 100000"></label>
+    <label>Keterangan<input id="ketHutang" placeholder="Keterangan (opsional)"></label>
+    <button class="primary" type="submit">Simpan Hutang</button>
+  </form>
+  <div class="panel"><h3>Daftar pelanggan berhutang</h3><div id="debtList" class="empty">Belum ada data hutang.</div></div>
+</section>
+
+<section id="riwayat" class="page">
+  <div class="section-head"><div><small>CATATAN TOKO</small><h2>Riwayat Transaksi</h2></div>
+    <button class="secondary" onclick="exportCSV()">Ekspor CSV</button></div>
+  <div class="panel"><div id="historyList" class="empty">Belum ada transaksi.</div></div>
+</section>
+
+<section id="pengaturan" class="page">
+  <div class="section-head"><div><small>IDENTITAS TOKO</small><h2>Pengaturan</h2></div></div>
+  <form id="settingsForm" class="panel">
+    <label>Nama toko (bisa diubah)<input id="namaToko" required value="DENZZCELL"></label>
+    <label>Nama pemilik<input id="namaPemilik" placeholder="Nama pemilik"></label>
+    <button class="primary" type="submit">Simpan Pengaturan</button>
+  </form>
+  <div class="panel"><h3>Data aplikasi</h3><p class="muted">Versi awal menyimpan data pada perangkat ini menggunakan penyimpanan browser. Untuk sinkronisasi antarperangkat, isi konfigurasi Firebase pada file <b>script.js</b> dan aktifkan Firestore.</p>
+    <button class="danger" onclick="resetData()">Hapus semua data aplikasi</button></div>
+</section>
+</main>
+<footer>DENZZCELL • Aplikasi Kasir Konter</footer>
+<script type="module" src="script.js"></script>
+</body></html>
